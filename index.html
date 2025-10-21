@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toko Sederhana (Static)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* For Webkit-based browsers (Chrome, Safari) */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* For IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Helper to hide pages */
+.hidden {
+    display: none;
+}
+
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div class="flex flex-col min-h-screen font-sans text-slate-800">
+        <main class="flex-grow container mx-auto px-3 py-4">
+            
+            <!-- Home Page -->
+            <div id="page-home">
+                <div class="flex justify-start items-center mb-4 mt-3">
+                    <h1 id="dashboard-link" class="text-2xl md:text-3xl font-bold text-slate-900 relative bottom-[2px] left-[2px] cursor-pointer hover:text-indigo-600 transition-colors" title="Buka Dashboard">
+                        Produk Rekomendasi
+                    </h1>
+                </div>
+                <hr class="my-3 border-slate-200" />
+                <div id="category-filter-container">
+                    <!-- Category buttons will be injected here -->
+                </div>
+                <hr class="mt-3 mb-2 border-slate-200" />
+                <div class="flex justify-end mb-6">
+                    <button id="bestsellers-toggle" class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-200 focus:outline-none whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" aria-pressed="false">
+                        Terlaris
+                    </button>
+                </div>
+                <div id="product-list-container" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4">
+                    <!-- Product cards will be injected here -->
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="hidden w-full max-w-lg mx-auto p-4">
+                <div class="flex items-center mb-6">
+                    <button class="back-button text-slate-600 hover:text-slate-900 p-2 rounded-full -ml-2 mr-2" data-target="home" aria-label="Kembali">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    <h2 class="text-2xl font-bold text-slate-900">Dashboard Admin</h2>
+                </div>
+                <p class="text-slate-600 mb-4">Pilih aksi yang ingin Anda lakukan:</p>
+                <div class="flex items-center gap-2">
+                    <button id="nav-add-product" class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 whitespace-nowrap">
+                        Tambah Produk
+                    </button>
+                    <button id="nav-edit-product" class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-200 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 whitespace-nowrap">
+                        Edit Produk
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Add/Edit Product Form Page -->
+            <div id="page-form" class="hidden w-full max-w-lg mx-auto p-4">
+                 <form id="product-form" class="space-y-4">
+                    <input type="hidden" name="id" />
+                    <div class="flex items-center mb-6">
+                         <button type="button" class="back-button text-slate-600 hover:text-slate-900 p-2 rounded-full -ml-2 mr-2" aria-label="Kembali">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        </button>
+                        <h2 id="form-title" class="text-2xl font-bold text-slate-900"></h2>
+                    </div>
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Nama Produk</label>
+                        <input type="text" id="name" name="name" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-slate-900" required />
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="price" class="block text-sm font-medium text-slate-700 mb-1">Harga (IDR)</label>
+                            <input type="number" id="price" name="price" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-slate-900" required />
+                        </div>
+                        <div>
+                            <label for="originalPrice" class="block text-sm font-medium text-slate-700 mb-1">Harga Asli (Opsional)</label>
+                            <input type="number" id="originalPrice" name="originalPrice" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-slate-900" />
+                        </div>
+                    </div>
+                    <div>
+                        <label for="category" class="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
+                        <input type="text" id="category" name="category" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-slate-900" required list="category-suggestions" />
+                        <datalist id="category-suggestions"></datalist>
+                    </div>
+                    <div>
+                        <label for="imageUrls" class="block text-sm font-medium text-slate-700 mb-1">URL Gambar (pisahkan dengan koma)</label>
+                        <textarea id="imageUrls" name="imageUrls" rows="3" placeholder="https://.../gambar1.jpg, https://.../gambar2.jpg" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-slate-900" required></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="sold" class="block text-sm font-medium text-slate-700 mb-1">Jumlah Terjual</label>
+                            <input type="number" id="sold" name="sold" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-slate-900" />
+                        </div>
+                        <div>
+                            <label for="rating" class="block text-sm font-medium text-slate-700 mb-1">Rating (1.0 - 5.0)</label>
+                            <input type="number" id="rating" name="rating" step="0.1" min="1" max="5" class="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-slate-900" />
+                        </div>
+                    </div>
+                    <div class="flex items-center pt-2">
+                        <input type="checkbox" id="isNew" name="isNew" class="h-4 w-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500" />
+                        <label for="isNew" class="ml-2 block text-sm text-slate-900">Produk Baru?</label>
+                    </div>
+                    <button id="form-submit-button" type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300 mt-4"></button>
+                </form>
+            </div>
+
+             <!-- Edit Product List Page -->
+            <div id="page-edit-product" class="hidden w-full max-w-2xl mx-auto p-4">
+                <div class="flex items-center mb-6">
+                    <button class="back-button text-slate-600 hover:text-slate-900 p-2 rounded-full -ml-2 mr-2" data-target="dashboard" aria-label="Kembali">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    <h2 class="text-2xl font-bold text-slate-900">Edit Produk</h2>
+                </div>
+                <div class="relative mb-6">
+                    <input type="text" id="search-product-input" placeholder="Cari produk berdasarkan nama..." class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" />
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
+                    </div>
+                </div>
+                <div id="edit-product-list-container" class="space-y-3">
+                    <!-- Edit product list items will be injected here -->
+                </div>
+            </div>
+
+        </main>
+        <footer class="bg-white border-t border-slate-200">
+            <div class="container mx-auto px-4 py-6 text-center text-slate-500">
+                <p>&copy; <span id="footer-year"></span> TokoKu. Semua Hak Cipta Dilindungi.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="manage-modal-backdrop" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div id="manage-modal-content" class="bg-white rounded-lg shadow-xl p-6 w-full max-w-sm">
+            <!-- Modal content is injected here -->
+        </div>
+    </div>
+    <div id="fullscreen-modal-backdrop" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <!-- Fullscreen image content is injected here -->
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

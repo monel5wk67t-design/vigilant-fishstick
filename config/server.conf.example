@@ -1,0 +1,16 @@
+#
+# Example configuration for bash-web-server-ng
+#
+
+# Server settings
+PORT=8080
+ADDRESS="0.0.0.0"
+DOCUMENT_ROOT="./"
+
+# Logging settings
+LOG_FILE="bws-ng.log"
+LOG_LEVEL="INFO" # DEBUG, INFO, WARN, ERROR
+ACCESS_LOG="access.log"
+
+# Concurrency settings
+# CONCURRENCY_HANDLER="coproc" # or "socat"

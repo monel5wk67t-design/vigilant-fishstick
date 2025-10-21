@@ -1,0 +1,95 @@
+[
+  {
+    "id": 2,
+    "name": "Laptop Gaming Pro G5",
+    "price": 15000000,
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1555774698-0b77e0ab235f?q=80&w=2070&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ],
+    "category": "Elektronik",
+    "rating": 4.9,
+    "sold": 780,
+    "isNew": false
+  },
+  {
+    "id": 3,
+    "name": "Kaos Katun Premium",
+    "price": 120000,
+    "originalPrice": 150000,
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=1974&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?q=80&w=1974&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ],
+    "category": "Pakaian",
+    "rating": 4.7,
+    "sold": 2300,
+    "isNew": false
+  },
+  {
+    "id": 4,
+    "name": "Sneakers Casual \"Urban\"",
+    "price": 450000,
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1974&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ],
+    "category": "Sepatu",
+    "rating": 4.8,
+    "sold": 1500,
+    "isNew": true
+  },
+  {
+    "id": 5,
+    "name": "Novel \"Senja di Ufuk Barat\"",
+    "price": 85000,
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=1974&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80&w=1974&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ],
+    "category": "Buku",
+    "rating": 4.9,
+    "sold": 950,
+    "isNew": false
+  },
+  {
+    "id": 6,
+    "name": "Serum Wajah Pencerah",
+    "price": 175000,
+    "originalPrice": 210000,
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1974&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ],
+    "category": "Kecantikan",
+    "rating": 4.8,
+    "sold": 1800,
+    "isNew": true
+  },
+  {
+    "id": 8,
+    "name": "Jam Tangan Klasik Elegan",
+    "price": 850000,
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=1976&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?q=80&w=1974&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ],
+    "category": "Aksesoris",
+    "rating": 4.9,
+    "sold": 600,
+    "isNew": true
+  },
+  {
+    "name": "Hp keren",
+    "price": 1920000,
+    "originalPrice": 2500000,
+    "category": "Elektronik",
+    "imageUrls": [
+      "https://awsimages.detik.net.id/community/media/visual/2015/06/26/39b66b19-1c6b-4fbb-9ad1-e98401a2c223_43.jpg?w=600&q=90"
+    ],
+    "sold": 500,
+    "rating": 4,
+    "isNew": false,
+    "id": 1760989870
+  }
+]
